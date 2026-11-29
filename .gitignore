@@ -1,0 +1,6 @@
+/build/
+/SbusMonitor.exe
+/PC/bin/
+/PC/obj/
+*.user
+

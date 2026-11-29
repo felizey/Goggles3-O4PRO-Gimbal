@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="642" viewBox="0 0 1060 642" role="img" aria-labelledby="title desc">
+  <title id="title">Подключение трёх сервоприводов и внешнего питания</title>
+  <desc id="desc">ESP32-C3 передаёт сигнал с GPIO5, GPIO6 и GPIO7. Плюсы сервоприводов идут к внешнему BEC. Земли сервоприводов, BEC и ESP32 соединены.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#007660"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #132333 }
+    .title { font-size: 26px; font-weight: 700 }
+    .head { font-size: 19px; font-weight: 700 }
+    .pin, .note, .edge { font-size: 15px }
+    .pin, .edge { font-weight: 600 }
+    .note { fill: #44586b }
+    .card { fill: #fff; stroke: #bccbd9; stroke-width: 1.5 }
+    .board { fill: #152739 }
+    .boardText { fill: #ebf4fb }
+    .boardHint { fill: #b7cad9 }
+    .wire { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round }
+    .v { stroke: #bd3742 }
+    .ground { stroke: #465569 }
+    .pwm { stroke: #007660 }
+  </style>
+  <rect width="1060" height="642" rx="18" fill="#eef3f8"/>
+  <text x="34" y="43" class="title">Сервоприводы и питание</text>
+  <text x="34" y="70" class="note">Пример для трёх сервоприводов со стандартным ШИМ 50 Гц</text>
+
+  <rect x="34" y="97" width="245" height="376" rx="12" class="board"/>
+  <text x="53" y="132" class="head boardText">ESP32-C3</text>
+  <text x="53" y="154" class="note boardHint">Питание платы по USB</text>
+  <text x="163" y="454" text-anchor="middle" class="pin boardText">GND</text>
+
+  <rect x="777" y="535" width="249" height="83" rx="12" class="card"/>
+  <text x="842" y="558" text-anchor="middle" class="pin">V+</text>
+  <text x="955" y="558" text-anchor="middle" class="pin">GND</text>
+  <text x="901" y="585" text-anchor="middle" class="head">BEC / внешний БП</text>
+  <text x="901" y="606" text-anchor="middle" class="note">Напряжение по паспорту серв</text>
+
+  <text x="842" y="166" text-anchor="middle" class="pin" style="fill:#a52b36">V+ серв</text>
+  <text x="955" y="199" text-anchor="middle" class="pin">Общий GND</text>
+  <path d="M842 208 V535 M735 208 H842 M735 318 H842 M735 428 H842" class="wire v"/>
+  <path d="M955 230 V535" class="wire ground"/>
+  <path d="M735 230 H955 M735 340 H955 M735 450 H955 M163 473 V504 H955" class="wire ground"/>
+  <g fill="#bd3742"><circle cx="842" cy="208" r="4.8"/><circle cx="842" cy="318" r="4.8"/><circle cx="842" cy="428" r="4.8"/></g>
+  <g fill="#465569"><circle cx="955" cy="230" r="4.8"/><circle cx="955" cy="340" r="4.8"/><circle cx="955" cy="450" r="4.8"/><circle cx="955" cy="504" r="4.8"/></g>
+
+
+  <rect x="425" y="156" width="310" height="91" rx="12" class="card"/>
+  <text x="575" y="185" text-anchor="middle" class="head">Серво 1</text>
+  <text x="443" y="193" class="pin">SIG</text>
+  <text x="718" y="213" text-anchor="end" class="pin">V+</text>
+  <text x="718" y="236" text-anchor="end" class="pin">GND</text>
+  <text x="259" y="193" text-anchor="end" class="pin boardText">GPIO5</text>
+  <path d="M279 185 H424" class="wire pwm" marker-end="url(#arrow)"/>
+  <text x="350" y="174" text-anchor="middle" class="edge">ШИМ</text>
+  <rect x="425" y="266" width="310" height="91" rx="12" class="card"/>
+  <text x="575" y="295" text-anchor="middle" class="head">Серво 2</text>
+  <text x="443" y="303" class="pin">SIG</text>
+  <text x="718" y="323" text-anchor="end" class="pin">V+</text>
+  <text x="718" y="346" text-anchor="end" class="pin">GND</text>
+  <text x="259" y="303" text-anchor="end" class="pin boardText">GPIO6</text>
+  <path d="M279 295 H424" class="wire pwm" marker-end="url(#arrow)"/>
+  <text x="350" y="284" text-anchor="middle" class="edge">ШИМ</text>
+  <rect x="425" y="376" width="310" height="91" rx="12" class="card"/>
+  <text x="575" y="405" text-anchor="middle" class="head">Серво 3</text>
+  <text x="443" y="413" class="pin">SIG</text>
+  <text x="718" y="433" text-anchor="end" class="pin">V+</text>
+  <text x="718" y="456" text-anchor="end" class="pin">GND</text>
+  <text x="259" y="413" text-anchor="end" class="pin boardText">GPIO7</text>
+  <path d="M279 405 H424" class="wire pwm" marker-end="url(#arrow)"/>
+  <text x="350" y="394" text-anchor="middle" class="edge">ШИМ</text>
+
+  <text x="34" y="558" class="note">V+ внешнего источника подаётся на питание сервоприводов.</text>
+  <text x="34" y="581" class="note">GPIO ESP32 подают управляющий сигнал. GND общий.</text>
+  <text x="34" y="604" class="note">Точка на пересечении проводов обозначает соединение.</text>
+</svg>

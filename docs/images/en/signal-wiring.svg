@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="508" viewBox="0 0 1060 508" role="img" aria-labelledby="title desc">
+  <title id="title">Connecting SBUS, MSP and USB to the ESP32-C3</title>
+  <desc id="desc">Connect the PC over native USB. Connect SBUS OUT to GPIO4, flight controller TX to GPIO20 RX and flight controller RX to GPIO21 TX. Tie grounds together.</desc>
+  <defs>
+    <marker id="sbus" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#007660"/></marker>
+    <marker id="uart" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#2059a5"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #132333 }
+    .title { font-size: 26px; font-weight: 700 }
+    .head { font-size: 19px; font-weight: 700 }
+    .pin, .note, .edge { font-size: 15px }
+    .pin, .edge { font-weight: 600 }
+    .note { fill: #44586b }
+    .card { fill: #fff; stroke: #bccbd9; stroke-width: 1.5 }
+    .board { fill: #152739; stroke: #152739 }
+    .boardText { fill: #ebf4fb }
+    .boardHint { fill: #b7cad9 }
+    .wire { fill: none; stroke-linecap: round; stroke-width: 3 }
+  </style>
+  <rect width="1060" height="508" rx="18" fill="#eef3f8"/>
+  <text x="34" y="43" class="title">Signal wiring and USB</text>
+  <text x="34" y="70" class="note">Default SbusMonitor pin assignments</text>
+
+  <rect x="34" y="98" width="273" height="73" rx="12" class="card"/>
+  <text x="51" y="124" class="head">Windows PC</text>
+  <text x="290" y="151" text-anchor="end" class="pin">USB</text>
+
+  <rect x="34" y="186" width="273" height="99" rx="12" class="card"/>
+  <text x="51" y="211" class="head">SBUS source</text>
+  <text x="290" y="235" text-anchor="end" class="pin">SBUS OUT</text>
+  <text x="290" y="268" text-anchor="end" class="pin">GND</text>
+
+  <rect x="34" y="301" width="273" height="148" rx="12" class="card"/>
+  <text x="51" y="326" class="head">Flight controller</text>
+  <text x="51" y="350" class="note">Optional MSP</text>
+  <text x="290" y="351" text-anchor="end" class="pin">TX</text>
+  <text x="290" y="386" text-anchor="end" class="pin">RX</text>
+  <text x="290" y="421" text-anchor="end" class="pin">GND</text>
+
+  <rect x="637" y="98" width="389" height="351" rx="12" class="board"/>
+  <text x="656" y="124" class="head boardText">ESP32-C3</text>
+  <text x="656" y="151" class="pin boardText">Native USB port</text>
+  <text x="1008" y="151" text-anchor="end" class="note boardHint">USB Serial/JTAG</text>
+  <path d="M656 174 H1008 M656 290 H1008" stroke="#3c5368"/>
+  <text x="656" y="235" class="pin boardText">GPIO4 · SBUS RX</text>
+  <text x="1008" y="235" text-anchor="end" class="note boardHint">UART1 · 100000 baud</text>
+  <text x="656" y="268" class="pin boardText">GND</text>
+  <text x="656" y="351" class="pin boardText">GPIO20 · MSP RX</text>
+  <text x="1008" y="351" text-anchor="end" class="note boardHint">UART0 · 115200 baud</text>
+  <text x="656" y="386" class="pin boardText">GPIO21 · MSP TX</text>
+  <text x="656" y="421" class="pin boardText">GND</text>
+
+  <path d="M307 146 H637" class="wire" stroke="#556779"/>
+  <path d="M307 230 H636" class="wire" stroke="#007660" marker-end="url(#sbus)"/>
+  <path d="M307 263 H637 M307 416 H637" class="wire" stroke="#556779"/>
+  <path d="M307 346 H636" class="wire" stroke="#2059a5" marker-end="url(#uart)"/>
+  <path d="M637 381 H308" class="wire" stroke="#2059a5" marker-end="url(#uart)"/>
+  <text x="472" y="135" text-anchor="middle" class="edge">USB data cable</text>
+  <text x="472" y="219" text-anchor="middle" class="edge">Inverted SBUS</text>
+  <text x="472" y="336" text-anchor="middle" class="edge">Controller TX → ESP32 RX</text>
+  <text x="472" y="371" text-anchor="middle" class="edge">Controller RX ← ESP32 TX</text>
+
+  <text x="34" y="481" class="note">ESP32 GPIO uses 3.3 V logic. Tie the SBUS source, flight controller and ESP32 grounds together.</text>
+</svg>
